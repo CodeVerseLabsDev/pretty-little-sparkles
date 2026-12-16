@@ -16,14 +16,100 @@
   --color-gold-accent: var(--gold-accent);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-poppins);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 32px;
+}
+
+/* ===== Shared layout primitives (Gatre reference measurements) ===== */
+@layer components {
+  /* 1200px container, 15px side padding -> 1170px content */
+  .container-main {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  /* Standard section rhythm: 120 top / 90 bottom (cards add 30px margin) */
+  .sec-pad {
+    padding-top: 80px;
+    padding-bottom: 50px;
+  }
+  @media (min-width: 1024px) {
+    .sec-pad {
+      padding-top: 120px;
+      padding-bottom: 90px;
+    }
+  }
+
+  /* Section title block */
+  .sec-title {
+    margin-top: -8px;
+    padding-bottom: 57px;
+  }
+  .sec-tagline {
+    display: inline-block;
+    font-size: 18px;
+    line-height: 30px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: capitalize;
+    color: var(--rose-blush);
+    border-bottom: 1px solid var(--rose-blush);
+    margin-bottom: 15px;
+  }
+  .sec-heading {
+    font-size: 32px;
+    line-height: 1.2em;
+    font-weight: 700;
+    color: var(--gold-accent);
+  }
+  @media (min-width: 768px) {
+    .sec-tagline {
+      font-size: 22px;
+    }
+    .sec-heading {
+      font-size: 50px;
+    }
+  }
+
+  /* Body copy */
+  .body-text {
+    font-size: 16px;
+    line-height: 32px;
+  }
+
+  /* Primary button: 60px tall, 50px side padding, 18px/600, radius 35px */
+  .btn-main {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    padding: 0 50px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 35px;
+    white-space: nowrap;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  /* Card shadow & signature bottom-right corner */
+  .card-shadow {
+    box-shadow: 0px 2px 30px 0px rgba(9, 24, 84, 0.08);
+  }
+  .corner-br {
+    border-bottom-right-radius: 60px;
+  }
 }
 
 @keyframes heroTextIn {

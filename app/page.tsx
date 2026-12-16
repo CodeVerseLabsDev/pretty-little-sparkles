@@ -1,39 +1,33 @@
 import React from "react";
+import SiteHeader from "./components/SiteHeader";
 import HeroSlider from "./components/HeroSlider";
 import StatsCounter from "./components/StatsCounter";
+import PortfolioSlider from "./components/PortfolioSlider";
 import TestimonialSlider from "./components/TestimonialSlider";
 
 const SERVICES = [
-  { title: "Indoor Cleaning", desc: "Thorough indoor care for every living space and room.", highlighted: false },
-  { title: "House Cleaning", desc: "Top-to-bottom home cleaning tailored to your schedule.", highlighted: true },
-  { title: "Plumbing Cleaning", desc: "Hygienic sink, drain, and fixture detailing.", highlighted: false },
-  { title: "Window Cleaning", desc: "Crystal-clear streak-free glass for homes and offices.", highlighted: true },
-  { title: "Toilet Cleaning", desc: "Deep sanitization for spotless, fresh restrooms.", highlighted: false },
-  { title: "Mirror Cleaning", desc: "Smudge-free, sparkling mirrors in every room.", highlighted: true },
-  { title: "Floor Cleaning", desc: "Gentle mopping, polishing, and deep floor care.", highlighted: false },
-  { title: "Kitchen Cleaning", desc: "Sanitized counters, appliances, and grease-free surfaces.", highlighted: true },
+  { title: "Indoor Cleaning", desc: "Thorough indoor care for every living space." },
+  { title: "House Cleaning", desc: "Top-to-bottom home cleaning on your schedule." },
+  { title: "Plumbing Cleaning", desc: "Hygienic sink, drain and fixture detailing." },
+  { title: "Window Cleaning", desc: "Crystal-clear, streak-free glass every time." },
+  { title: "Toilet Cleaning", desc: "Deep sanitization for spotless restrooms." },
+  { title: "Mirror Cleaning", desc: "Smudge-free, sparkling mirrors in every room." },
+  { title: "Floor Cleaning", desc: "Gentle mopping, polishing and floor care." },
+  { title: "Kitchen Cleaning", desc: "Sanitized counters and grease-free surfaces." },
 ];
 
 const STEPS = [
-  { num: "1", title: "Start Cleaning", desc: "Choose your service and preferred time slot in seconds.", filled: false },
-  { num: "2", title: "Choose Category", desc: "Pick the exact residential or commercial package you need.", filled: true },
-  { num: "3", title: "Account Check In", desc: "Confirm your booking details and track your team arrival.", filled: true },
-  { num: "4", title: "Clean Property", desc: "Relax while we leave every corner fresh and sparkling.", filled: false },
-];
-
-const STATS = [
-  { value: "1,250+", label: "Projects Done" },
-  { value: "980+", label: "Happy Clients" },
-  { value: "45+", label: "Awards Won" },
-  { value: "120+", label: "Team Members" },
-  { value: "25+", label: "Years Experience" },
+  { num: "01", title: "Start Cleaning", desc: "Choose your service and preferred time slot in just a few seconds.", filled: false },
+  { num: "02", title: "Choose Category", desc: "Pick the exact residential or commercial package that you need.", filled: false },
+  { num: "03", title: "Account Check In", desc: "Confirm your booking details and track your team as they arrive.", filled: true },
+  { num: "04", title: "Clean Property", desc: "Relax while we leave every single corner fresh and sparkling.", filled: false },
 ];
 
 const PROJECTS = [
-  { title: "House Cleaning", category: "Floor Cleaning", image: "/images/about-secondary.jpg" },
-  { title: "Indoor Cleaning", category: "Floor Cleaning", image: "/images/about-main.jpg" },
-  { title: "Mirror Cleaning", category: "Floor Cleaning", image: "/images/portfolio-1.jpg" },
-  { title: "Floor Cleaning", category: "Floor Cleaning", image: "/images/hero-1.jpg" },
+  { title: "House Cleaning", category: "Residential", image: "/images/portfolio-1.jpg" },
+  { title: "Indoor Cleaning", category: "Deep Care", image: "/images/about-main.jpg" },
+  { title: "Mirror Cleaning", category: "Glass & Shine", image: "/images/about-secondary.jpg" },
+  { title: "Floor Cleaning", category: "Polishing", image: "/images/hero-2.jpg" },
 ];
 
 const TEAM = [
@@ -47,35 +41,23 @@ const PACKAGES = [
   {
     name: "Domestic & Deep Cleaning",
     price: "£17",
-    unit: "/ hour",
-    features: [
-      "Regular Domestic Cleaning — £17/hr",
-      "One-Off Domestic Clean — £19/hr",
-      "Deep Cleaning — £22/hr",
-      "Minimum Booking: 2 Hours",
-    ],
+    unit: "/hour",
+    image: "/images/about-secondary.jpg",
+    features: ["Regular Domestic — £17/hr", "One-Off Domestic — £19/hr", "Deep Cleaning — £22/hr", "Minimum Booking: 2 Hours"],
   },
   {
     name: "Specialist & Tenancy",
     price: "£25",
-    unit: "/ from",
-    features: [
-      "Kitchen Deep Clean — From £40",
-      "Bathroom Deep Clean — From £25",
-      "End of Tenancy Cleaning — From £100",
-      "Fridge From £15 • Oven From £45",
-    ],
+    unit: "/from",
+    image: "/images/portfolio-3.jpg",
+    features: ["Kitchen Deep Clean — £40", "Bathroom Deep Clean — £25", "End of Tenancy — £100", "Fridge £15 • Oven £45"],
   },
   {
-    name: "Christmas Sparkle Specials",
+    name: "Christmas Sparkle",
     price: "£35",
-    unit: "/ from",
-    features: [
-      "Christmas Freshen Up (2 hrs) — £35",
-      "Christmas Clean (3 hrs) — £50",
-      "Christmas Deep Clean (4 hrs) — £70",
-      "Kitchen & Bath £55 • Full House £85",
-    ],
+    unit: "/from",
+    image: "/images/hero-2.jpg",
+    features: ["Freshen Up (2 hrs) — £35", "Christmas Clean (3 hrs) — £50", "Deep Clean (4 hrs) — £70", "Full House — £85"],
   },
 ];
 
@@ -84,23 +66,32 @@ const BLOGS = [
     day: "20",
     month: "May",
     title: "Professional Killer Virus Machine Brand",
-    excerpt: "Simple daily habits and professional tools that keep your living spaces effortlessly tidy.",
+    excerpt: "Simple daily habits and tools that keep your spaces tidy.",
     image: "/images/blog-1.jpg",
   },
   {
     day: "20",
     month: "May",
     title: "Things To Know Choosing A Cleaning Services",
-    excerpt: "Protect your family and pets with gentle, non-toxic formulas and vetted specialists.",
+    excerpt: "Gentle, non-toxic formulas that protect family and pets.",
     image: "/images/blog-2.jpg",
   },
   {
     day: "20",
     month: "May",
     title: "The Secret Of Cleaning Your House",
-    excerpt: "A room-by-room guide to refreshing your home before guests arrive.",
+    excerpt: "A room-by-room guide to refreshing your home quickly.",
     image: "/images/blog-3.jpg",
   },
+];
+
+const CLIENTS = [
+  { top: "Cleaning", bottom: "Service", icon: "broom" },
+  { top: "Home", bottom: "Cleaner", icon: "house" },
+  { top: "House", bottom: "Cleaning", icon: "bucket" },
+  { top: "Cleaning", bottom: "Service", icon: "spray" },
+  { top: "Super Clean", bottom: "Service", icon: "swoosh" },
+  { top: "Sparkle", bottom: "Cleaning", icon: "spray" },
 ];
 
 function SparkleIcon({ className = "w-6 h-6" }: { className?: string }) {
@@ -111,6 +102,76 @@ function SparkleIcon({ className = "w-6 h-6" }: { className?: string }) {
   );
 }
 
+function ServiceIcon({ index, className = "w-[46px] h-[46px]" }: { index: number; className?: string }) {
+  const props = { className, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
+  switch (index) {
+    case 0: // Indoor Cleaning (oosouji - broom & duster)
+      return (
+        <svg {...props}>
+          <path d="M19 3L9 13" />
+          <path d="M8 12l4 4-6 5-3-3 5-6z" />
+          <path d="M5 17l2 2" />
+        </svg>
+      );
+    case 1: // House Cleaning (house)
+      return (
+        <svg {...props}>
+          <path d="M3 10.5L12 3l9 7.5" />
+          <path d="M5 9.5V20h14V9.5" />
+          <path d="M10 20v-5h4v5" />
+        </svg>
+      );
+    case 2: // Plumbing Cleaning (mop)
+      return (
+        <svg {...props}>
+          <path d="M12 2v12" />
+          <path d="M8 14h8l2 7H6l2-7z" />
+          <path d="M9 17v4M12 17v4M15 17v4" />
+        </svg>
+      );
+    case 3: // Window Cleaning (window)
+      return (
+        <svg {...props}>
+          <rect x="4" y="4" width="16" height="16" rx="1" />
+          <path d="M12 4v16M4 12h16" />
+          <path d="M7 7l2 2M15 15l2 2" />
+        </svg>
+      );
+    case 4: // Toilet Cleaning (sanitary)
+      return (
+        <svg {...props}>
+          <path d="M7 4h4v7H7z" />
+          <path d="M6 11h12c0 4-2.5 6-6 6s-6-2-6-6z" />
+          <path d="M9 17l-1 4h8l-1-4" />
+        </svg>
+      );
+    case 5: // Mirror Cleaning (clean mirror)
+      return (
+        <svg {...props}>
+          <ellipse cx="12" cy="11" rx="6" ry="8" />
+          <path d="M9 8l2-2M10 11l3-3" />
+          <path d="M12 19v3M9 22h6" />
+        </svg>
+      );
+    case 6: // Floor Cleaning (floor mop)
+      return (
+        <svg {...props}>
+          <path d="M15 3l-5 11" />
+          <path d="M5 14h10l1 3H4l1-3z" />
+          <path d="M3 20h18" />
+        </svg>
+      );
+    default: // Kitchen Cleaning (washing plate)
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="8" />
+          <circle cx="12" cy="12" r="4" />
+          <path d="M5 5l1.5 1.5M18 6l1-1" />
+        </svg>
+      );
+  }
+}
+
 function CheckIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -119,59 +180,77 @@ function CheckIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
+function ClientIcon({ type }: { type: string }) {
+  const common = { className: "w-14 h-14 text-cream-white shrink-0", viewBox: "0 0 48 48", fill: "none", "aria-hidden": true as const };
+  if (type === "house")
+    return (
+      <svg {...common}>
+        <path d="M12 23l12-10 12 10" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M16 21v12h16V21" stroke="currentColor" strokeWidth="2" />
+        <path d="M10 34c7 4 21 4 28-4" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+      </svg>
+    );
+  if (type === "bucket")
+    return (
+      <svg {...common}>
+        <path d="M14 20h20l-2 16H16l-2-16z" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
+        <path d="M17 20c0-3 3-5 7-5s7 2 7 5" stroke="currentColor" strokeWidth="2" />
+        <circle cx="19" cy="14" r="1.5" fill="currentColor" />
+        <circle cx="29" cy="13" r="1.5" fill="currentColor" />
+      </svg>
+    );
+  if (type === "spray")
+    return (
+      <svg {...common}>
+        <path d="M20 14h8l1 5h-10l1-5zM18 19h12l2 17H16l2-17z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M24 14v-3h6M14 14l-3-2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    );
+  if (type === "swoosh")
+    return (
+      <svg {...common}>
+        <path d="M8 30c8 8 24 8 32-4" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M18 10l1.5 3.5L23 15l-3.5 1.5L18 20l-1.5-3.5L13 15l3.5-1.5L18 10z" fill="currentColor" />
+      </svg>
+    );
+  return (
+    <svg {...common}>
+      <path d="M24 6A18 18 0 1 0 40 32" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M26 10l-3 14m-4 0h8l2 9H17l2-9z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
-    <div className="min-h-screen bg-cream-white text-gold-accent font-sans selection:bg-soft-pink selection:text-gold-accent">
-      {/* 1. HEADER & HERO SECTION */}
-      <header className="bg-rose-blush text-cream-white relative overflow-hidden">
-        {/* Top Navbar */}
-        <nav className="absolute top-0 left-0 right-0 z-20 w-full px-4 md:px-8 py-5 flex items-center justify-between border-b border-cream-white/20">
-          <a href="#home" className="flex items-center shrink-0">
-            <img
-              src="/images/logo.jpg"
-              alt="Pretty Little Sparkles"
-              className="h-16 md:h-20 w-auto rounded-xl object-contain bg-cream-white px-2.5 py-1.5 shadow-sm"
-            />
-          </a>
-          <ul className="hidden md:flex items-center gap-8 text-base md:text-lg font-medium text-cream-white">
-            <li><a href="#home" className="hover:text-soft-pink transition-colors">Home</a></li>
-            <li><a href="#about" className="hover:text-soft-pink transition-colors">About</a></li>
-            <li><a href="#services" className="hover:text-soft-pink transition-colors">Services</a></li>
-            <li><a href="#projects" className="hover:text-soft-pink transition-colors">Projects</a></li>
-            <li><a href="#blog" className="hover:text-soft-pink transition-colors">Blog</a></li>
-            <li><a href="#contact" className="hover:text-soft-pink transition-colors">Contact</a></li>
-          </ul>
-          <a
-            href="#estimate"
-            className="bg-gold-accent text-cream-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-soft-pink hover:text-gold-accent transition-colors"
-          >
-            Get A Quote
-          </a>
-        </nav>
-
-        {/* Hero Slider */}
+    <div className="min-h-screen bg-cream-white text-gold-accent font-sans selection:bg-soft-pink selection:text-gold-accent overflow-x-hidden">
+      {/* 1. HEADER & HERO (header 110px overlays hero 896px) */}
+      <header className="relative">
+        <SiteHeader />
         <HeroSlider />
       </header>
 
-      {/* 2. ABOUT / EXPERIENCE SECTION */}
-      <section id="about" className="py-28 md:py-32 bg-cream-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 grid md:grid-cols-2 gap-12 items-center">
-          {/* Left Collage */}
-          <div className="relative pb-16 pr-2 pt-4">
-            {/* Main Image */}
-            <div className="ml-auto w-[84%] h-[460px] md:h-[520px] rounded-tl-xl rounded-tr-xl rounded-bl-none rounded-br-[100px] overflow-hidden border-2 border-soft-pink bg-soft-pink/30">
-              <img
-                src="/images/about-main.jpg"
-                alt="Fresh & Joyful Cleaning"
-                className="w-full h-full object-cover"
-              />
+      {/* 2. ABOUT — padding 120/120, 2 x 570px columns */}
+      <section id="about" className="relative py-[80px] lg:py-[120px] bg-cream-white overflow-hidden">
+        <img
+          src="/images/about-shape.png"
+          alt=""
+          aria-hidden="true"
+          className="hidden lg:block absolute left-0 top-0 bottom-0 h-full w-auto opacity-25 pointer-events-none"
+        />
+        <div className="container-main relative z-10 grid lg:grid-cols-2 gap-[30px] items-start">
+          {/* Left collage: 570 x 515, padding-left 100 */}
+          <div className="relative pl-0 sm:pl-[100px] mb-[100px] lg:mb-0">
+            <div className="h-[420px] sm:h-[515px] rounded-br-[60px] overflow-hidden bg-soft-pink/30">
+              <img src="/images/about-main.jpg" alt="Fresh & Joyful Cleaning" className="w-full h-full object-cover" />
             </div>
 
-            {/* 20 Years Of Experience Badge */}
-            <div className="absolute top-0 left-0 bg-gold-accent text-cream-white p-2 rounded-2xl shadow-sm z-10">
-              <div className="border-2 border-dashed border-cream-white/75 rounded-xl px-6 py-4 flex items-center gap-4">
-                <span className="text-5xl font-bold leading-none">20</span>
-                <span className="text-sm font-semibold leading-snug">
+            {/* Experience box: padding 42/50/37, radius 10 (bl 0), dashed inset 10px */}
+            <div className="absolute top-0 left-0 z-10 bg-gold-accent text-cream-white pt-[42px] px-[50px] pb-[37px] rounded-[10px] rounded-bl-none">
+              <div className="absolute inset-[10px] border-2 border-dashed border-cream-white rounded-[6px] pointer-events-none" />
+              <div className="relative flex items-center gap-[15px]">
+                <span className="text-[60px] leading-[0.8em] font-semibold">20</span>
+                <span className="text-[20px] leading-[24px] font-medium">
                   Years Of
                   <br />
                   Experience
@@ -179,76 +258,60 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Secondary Overlapping Image */}
-            <div className="absolute bottom-0 left-0 w-[52%] h-[230px] md:h-[250px] rounded-none rounded-br-[72px] overflow-hidden border-8 border-cream-white bg-rose-blush z-10">
-              <img
-                src="/images/about-secondary.jpg"
-                alt="Detail & Glass Care"
-                className="w-full h-full object-cover"
-              />
+            {/* Secondary image: 300 x 265, left 0, bottom -100 */}
+            <div className="hidden sm:block absolute left-0 bottom-[-100px] w-[300px] h-[265px] rounded-br-[60px] overflow-hidden border-[10px] border-cream-white bg-rose-blush z-10">
+              <img src="/images/about-secondary.jpg" alt="Detail & Glass Care" className="w-full h-full object-cover" />
             </div>
           </div>
 
-          {/* Right Content */}
-          <div className="space-y-6">
-            <div>
-              <span className="text-base md:text-lg font-bold text-rose-blush border-b-2 border-gold-accent pb-1 inline-block">
-                About Us
-              </span>
+          {/* Right content */}
+          <div>
+            <div className="sec-title pb-[37px]">
+              <span className="sec-tagline">About Us</span>
+              <h2 className="sec-heading lg:text-[43px]">Excellent Techniques For Effective Cleaning</h2>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-gold-accent leading-tight">
-              Excellent Techniques For Effective Cleaning
-            </h2>
-            <p className="text-rose-blush text-base md:text-lg leading-relaxed">
-              Our trained specialists combine proven methods with gentle, effective products so every room feels fresh, bright, and welcoming every single day.
+            <p className="body-text text-rose-blush">
+              Our trained specialists combine proven methods with gentle, effective products so every room feels
+              fresh, bright, and welcoming every single day.
             </p>
 
-            {/* 2 Outline Check Lines */}
-            <div className="space-y-2.5 pt-1">
+            {/* Checklist 1: mt 22, pl 27 */}
+            <ul className="mt-[22px] space-y-1">
               {[
-                "Spotless results with eco-friendly, family-safe cleaning formulas",
-                "Dedicated professionals committed to every corner of your space",
+                "Spotless results with eco-friendly, family-safe formulas",
+                "Dedicated professionals committed to every corner",
               ].map((line) => (
-                <div key={line} className="flex items-center gap-3 text-base text-rose-blush">
-                  <span className="w-4 h-4 rounded-full border border-gold-accent flex items-center justify-center text-gold-accent shrink-0">
-                    <CheckIcon className="w-2.5 h-2.5" />
-                  </span>
-                  <span>{line}</span>
-                </div>
+                <li key={line} className="relative pl-[27px] body-text text-rose-blush">
+                  <CheckIcon className="absolute left-0 top-[9px] w-[14px] h-[14px] text-gold-accent" />
+                  {line}
+                </li>
               ))}
-            </div>
+            </ul>
 
-            {/* 2x2 Filled Check Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-              {[
-                "All In All Services",
-                "Book Manage & Pay",
-                "100% Satisfaction",
-                "Flexible Scheduling",
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-3 text-base font-semibold text-gold-accent">
-                  <span className="w-5 h-5 rounded-full bg-rose-blush flex items-center justify-center text-cream-white shrink-0">
-                    <CheckIcon className="w-3 h-3" />
+            {/* Checklist 2: 2 cols, mt 35, 30px icons, 18px/500 */}
+            <ul className="mt-[35px] grid sm:grid-cols-2 gap-y-[15px] gap-x-[30px]">
+              {["All In All Services", "Book Manage & Pay", "100% Satisfaction", "Flexible Scheduling"].map((item) => (
+                <li key={item} className="flex items-center gap-[15px] text-[18px] leading-[28px] font-medium text-gold-accent">
+                  <span className="w-[30px] h-[30px] rounded-full bg-rose-blush flex items-center justify-center text-cream-white shrink-0">
+                    <CheckIcon className="w-[14px] h-[14px]" />
                   </span>
                   {item}
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            <div className="flex flex-wrap items-center gap-6 pt-4">
-              <a
-                href="#services"
-                className="bg-rose-blush text-cream-white px-8 py-4 rounded-full text-base font-semibold hover:bg-gold-accent transition-colors"
-              >
+            {/* Bottom: mt 48, button + CEO in one row */}
+            <div className="mt-[48px] flex flex-col sm:flex-row sm:items-center gap-6 lg:gap-8">
+              <a href="#services" className="btn-main px-9 bg-rose-blush text-cream-white hover:bg-gold-accent shrink-0">
                 Read More +
               </a>
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-soft-pink border-2 border-gold-accent flex items-center justify-center text-gold-accent font-bold text-sm">
+              <div className="flex items-center gap-[15px]">
+                <div className="w-[65px] h-[65px] rounded-full bg-soft-pink border-2 border-gold-accent flex items-center justify-center text-gold-accent font-bold text-[18px] shrink-0">
                   CW
                 </div>
                 <div>
-                  <p className="text-base font-bold text-gold-accent">Charlotte Woodings</p>
-                  <p className="text-sm text-rose-blush">Ceo - Pretty Little Sparkles</p>
+                  <h4 className="text-[22px] leading-[30px] font-semibold text-gold-accent whitespace-nowrap">Charlotte Woodings</h4>
+                  <p className="text-[14px] leading-[22px] font-medium text-rose-blush whitespace-nowrap">CEO - Pretty Little Sparkles</p>
                 </div>
               </div>
             </div>
@@ -256,206 +319,158 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. 24 HOURS SUPPORT BANNER */}
-      <section className="bg-cream-white md:pr-24 lg:pr-40">
-        <div className="relative bg-rose-blush py-16 md:py-20 px-4 md:px-10 overflow-hidden">
-          <img
-            src="/images/services-bg.jpg"
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none"
-          />
-          <div className="relative z-10 max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-            <h3 className="text-3xl md:text-4xl lg:text-[42px] font-bold text-cream-white text-center md:text-left leading-tight max-w-2xl">
-              Have You Any Question We Are 24 Hours Support
-            </h3>
-            <a
-              href="#contact"
-              className="bg-cream-white text-gold-accent px-8 py-3.5 rounded-full font-semibold text-sm hover:bg-soft-pink transition-colors shrink-0"
-            >
+      {/* 3. CTA — padding 88/88, overlaps next section by 65px */}
+      <section className="relative z-10 py-[60px] lg:py-[88px] mb-[-65px] bg-rose-blush overflow-hidden">
+        <img
+          src="/images/services-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none"
+        />
+        <img src="/images/sparkle-star.png" alt="" aria-hidden="true" className="hidden lg:block absolute top-8 left-12 w-[36px] h-[36px] opacity-70 pointer-events-none" />
+        <img src="/images/sparkle-star.png" alt="" aria-hidden="true" className="hidden lg:block absolute bottom-8 right-12 w-[24px] h-[24px] opacity-60 pointer-events-none" />
+        <div className="relative w-full max-w-[1400px] mx-auto px-[15px] flex flex-col lg:flex-row items-center justify-between gap-8">
+          <h2 className="max-w-[780px] text-[30px] leading-[42px] lg:text-[45px] lg:leading-[60px] font-semibold text-cream-white text-center lg:text-left">
+            Have You Any Question We Are 24 Hours Support
+          </h2>
+          <div className="lg:pr-[80px]">
+            <a href="#contact" className="btn-main bg-cream-white text-gold-accent hover:bg-gold-accent hover:text-cream-white">
               Contact Us +
             </a>
           </div>
         </div>
       </section>
 
-      {/* 4. PROVIDE WORLDWIDE SERVICES */}
-      <section id="services" className="relative py-24 bg-soft-pink/25 overflow-hidden">
+      {/* 4. SERVICES — padding 186/90, 4 cols x 270x295, cols 2 & 4 offset 60px */}
+      <section id="services" className="relative pt-[140px] lg:pt-[186px] pb-[60px] lg:pb-[90px] bg-[#FDF1F5] overflow-hidden">
         <img
           src="/images/services-bg.jpg"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
+          className="absolute top-0 right-0 h-full w-full lg:w-[60%] object-cover pointer-events-none"
         />
-        <div className="relative z-10 max-w-7xl mx-auto px-8 md:px-16 lg:px-24">
-          <div className="text-center max-w-xl mx-auto mb-14 space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-rose-blush border-b-2 border-gold-accent pb-1 inline-block">
-              What We Do
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gold-accent pt-1">Provide Worldwide Services</h2>
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(90deg, #FDF1F5 0%, #FDF1F5 9%, #FDF1F5 79%, rgba(253,241,245,0.05) 93%)",
+          }}
+        />
+        <div className="container-main relative z-10">
+          <div className="sec-title text-center">
+            <span className="sec-tagline">What We Do</span>
+            <h2 className="sec-heading">Provide Worldwide Services</h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
-            {SERVICES.map((service, idx) => {
-              const isRow2Offset = idx === 4 || idx === 6;
-              return (
-                <div
-                  key={service.title}
-                  className={`py-12 px-8 min-h-[300px] flex flex-col justify-center rounded-tl-xl rounded-tr-xl rounded-bl-xl rounded-br-[42px] border transition-transform hover:-translate-y-1 ${
-                    isRow2Offset ? "lg:mt-14" : ""
-                  } ${
-                    service.highlighted
-                      ? "bg-rose-blush text-cream-white border-rose-blush"
-                      : "bg-cream-white text-gold-accent border-soft-pink"
-                  }`}
-                >
-                  <div className="relative w-14 h-14 mb-5 flex items-center justify-center">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-[30px]">
+            {[0, 1, 2, 3].map((col) => (
+              <div key={col} className={col % 2 === 1 ? "lg:mt-[60px]" : ""}>
+                {[SERVICES[col], SERVICES[col + 4]].map((service, row) => {
+                  const featured = (col + row) % 2 === 1;
+                  return (
                     <div
-                      className={`absolute inset-0 rounded-full ${
-                        service.highlighted ? "bg-cream-white/20" : "bg-soft-pink/60"
+                      key={service.title}
+                      className={`mb-[30px] min-h-[295px] pt-[60px] px-[30px] pb-[52px] corner-br card-shadow transition-transform hover:-translate-y-1 ${
+                        featured ? "bg-rose-blush text-cream-white" : "bg-white text-gold-accent"
                       }`}
-                    />
-                    <SparkleIcon
-                      className={`relative z-10 w-7 h-7 ${
-                        service.highlighted ? "text-cream-white" : "text-gold-accent"
-                      }`}
-                    />
-                  </div>
-                  <h3 className="text-lg font-bold mb-2">{service.title}</h3>
-                  <p className={`text-sm leading-relaxed ${service.highlighted ? "text-cream-white/90" : "text-rose-blush"}`}>
-                    {service.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. OUR SERVICES PROVIDE FOUR STEP */}
-      <section className="py-32 bg-cream-white">
-        <div className="max-w-7xl mx-auto px-3 md:px-5">
-          <div className="text-center max-w-4xl mx-auto mb-16 space-y-2">
-            <span className="text-sm font-bold uppercase tracking-widest text-rose-blush border-b-2 border-gold-accent pb-1 inline-block">
-              How We Work
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gold-accent pt-1 md:whitespace-nowrap">
-              Our Services Provide Four Step
-            </h2>
-          </div>
-
-          <div className="relative w-full">
-            {/* Central Circular Visual */}
-            <div className="hidden md:flex absolute inset-0 items-center justify-center pointer-events-none">
-              <div className="w-[420px] h-[420px] lg:w-[500px] lg:h-[500px] rounded-full overflow-hidden border-8 border-cream-white bg-soft-pink/50">
-                <img
-                  src="/images/how-we-work.jpg"
-                  alt="How We Work"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-
-            {/* 2x2 Overlapping Step Cards */}
-            <div className="relative z-10 grid md:grid-cols-2 gap-x-28 gap-y-14">
-              {STEPS.map((step) => (
-                <div
-                  key={step.num}
-                  className={`relative pt-14 pb-12 px-10 min-h-[240px] rounded-tl-lg rounded-tr-lg rounded-bl-lg rounded-br-[48px] border shadow-sm ${
-                    step.filled
-                      ? "bg-rose-blush text-cream-white border-rose-blush"
-                      : "bg-cream-white text-gold-accent border-soft-pink"
-                  }`}
-                >
-                  {/* Overlapping Square Number Badge */}
-                  <span
-                    className={`absolute -top-6 left-8 w-14 h-14 rounded-md flex items-center justify-center font-bold text-xl shadow-sm ${
-                      step.filled
-                        ? "bg-cream-white text-gold-accent border border-soft-pink"
-                        : "bg-rose-blush text-cream-white"
-                    }`}
-                  >
-                    {step.num}
-                  </span>
-                  <h3 className="text-3xl font-bold mb-3">{step.title}</h3>
-                  <p className={`text-lg leading-relaxed ${step.filled ? "text-cream-white/90" : "text-rose-blush"}`}>
-                    {step.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. STATS BAR */}
-      <StatsCounter />
-
-      {/* 7. INTRODUCE OUR PROJECT */}
-      <section id="projects" className="py-32 bg-cream-white">
-        <div className="w-full px-2 md:px-4">
-          <div className="text-center max-w-xl mx-auto mb-16 space-y-2">
-            <span className="text-sm font-bold uppercase tracking-widest text-rose-blush border-b-2 border-gold-accent pb-1 inline-block">
-              Our Portfolio
-            </span>
-            <h2 className="text-4xl md:text-5xl font-bold text-gold-accent pt-1">Introduce Our Project</h2>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {PROJECTS.map((project) => (
-              <div
-                key={project.title}
-                className="relative rounded-tl-xl rounded-tr-[100px] rounded-bl-xl rounded-br-xl overflow-hidden border border-soft-pink bg-soft-pink/30 h-[420px] md:h-[460px] flex flex-col justify-end group"
-              >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-
-                {/* Bottom-left overlay box + Gold arrow button */}
-                <div className="relative z-10 flex items-end pr-4 pb-0">
-                  <div className="bg-rose-blush text-cream-white px-6 py-5 rounded-tr-[36px] flex-1">
-                    <p className="text-sm text-cream-white/90 font-medium">{project.category}</p>
-                    <h3 className="font-bold text-xl md:text-2xl mt-0.5">{project.title}</h3>
-                  </div>
-                  <a
-                    href="#contact"
-                    aria-label={`View ${project.title}`}
-                    className="w-12 h-12 bg-gold-accent text-cream-white rounded-tr-xl rounded-br-xl flex items-center justify-center text-lg font-bold hover:bg-soft-pink hover:text-gold-accent transition-colors shrink-0"
-                  >
-                    &rarr;
-                  </a>
-                </div>
+                    >
+                      {/* 65px icon over 55px circle */}
+                      <div className="relative w-[65px] h-[65px] mb-[22px]">
+                        <span
+                          className={`absolute left-0 bottom-0 w-[55px] h-[55px] rounded-full ${
+                            featured ? "bg-cream-white/20" : "bg-soft-pink/60"
+                          }`}
+                        />
+                        <ServiceIcon index={col + row * 4} className={`relative z-10 ml-[14px] mt-[6px] w-[46px] h-[46px] ${featured ? "text-cream-white" : "text-gold-accent"}`} />
+                      </div>
+                      <h3 className="text-[20px] leading-[30px] font-medium mb-[2px]">{service.title}</h3>
+                      <p className={`body-text ${featured ? "text-cream-white/90" : "text-rose-blush"}`}>{service.desc}</p>
+                    </div>
+                  );
+                })}
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 8. EXPERT TEAM MEMBER */}
-      <section className="py-28 bg-soft-pink/25">
-        <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-2">
-            <span className="text-sm font-bold uppercase tracking-widest text-rose-blush border-b-2 border-gold-accent pb-1 inline-block">
-              Team Member
-            </span>
-            <h2 className="text-4xl md:text-5xl font-bold text-gold-accent pt-1">We Have Expert Team Member</h2>
+      {/* 5. HOW WE WORK — 430px cards either side of 500x555 arch image */}
+      <section className="sec-pad bg-white">
+        <div className="container-main">
+          <div className="sec-title text-center">
+            <span className="sec-tagline">How We Work</span>
+            <h2 className="sec-heading">Our Services Provide Four Step</h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="relative">
+            {/* Arch image: 500 x 555, top radius 250 */}
+            <div className="hidden lg:block absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[555px] rounded-t-[250px] overflow-hidden bg-soft-pink/50">
+              <img src="/images/how-we-work.jpg" alt="How We Work" className="w-full h-full object-cover" />
+            </div>
+
+            <div className="relative z-10 grid md:grid-cols-2 lg:flex lg:justify-between gap-x-[30px]">
+              {[STEPS.slice(0, 2), STEPS.slice(2, 4)].map((group, gi) => (
+                <ul key={gi} className="lg:w-[430px]">
+                  {group.map((step) => (
+                    <li key={step.num} className="relative pt-[50px] mb-[31px]">
+                      {/* Number badge: 90 x 90, left 40 */}
+                      <span
+                        className={`absolute top-0 left-[40px] z-10 w-[90px] h-[90px] rounded-[6px] flex items-center justify-center text-[35px] leading-[45px] font-semibold ${
+                          step.filled ? "bg-cream-white text-gold-accent card-shadow" : "bg-rose-blush text-cream-white"
+                        }`}
+                      >
+                        {step.num}
+                      </span>
+                      <div
+                        className={`pt-[67px] px-[40px] pb-[36px] corner-br card-shadow ${
+                          step.filled ? "bg-rose-blush text-cream-white" : "bg-white text-gold-accent"
+                        }`}
+                      >
+                        <h3 className="text-[26px] leading-[36px] font-bold mb-[17px]">{step.title}</h3>
+                        <p className={`text-[14px] leading-[28px] ${step.filled ? "text-cream-white/90" : "text-rose-blush"}`}>
+                          {step.desc}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. COUNTER */}
+      <StatsCounter />
+
+      {/* 7. PORTFOLIO — 1880 container, 4 cols, card 326 x 315 */}
+      <section id="projects" className="sec-pad bg-cream-white">
+        <div className="w-full max-w-[1880px] mx-auto px-[15px]">
+          <div className="sec-title text-center">
+            <span className="sec-tagline">Our Portfolio</span>
+            <h2 className="sec-heading">Introduce Our Project</h2>
+          </div>
+
+          <PortfolioSlider />
+        </div>
+      </section>
+
+      {/* 8. TEAM — padding 120 / 290 (brand section overlaps) */}
+      <section className="pt-[80px] lg:pt-[120px] pb-[250px] lg:pb-[290px] bg-[#FDF1F5]">
+        <div className="container-main">
+          <div className="sec-title text-center">
+            <span className="sec-tagline">Team Member</span>
+            <h2 className="sec-heading">We Have Expert Team Member</h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-[30px]">
             {TEAM.map((member) => (
-              <div
-                key={member.name}
-                className="group relative h-[400px] md:h-[440px] rounded-tl-lg rounded-tr-lg rounded-bl-lg rounded-br-[80px] overflow-hidden border border-rose-blush/40 bg-cream-white"
-              >
+              <div key={member.name} className="group relative mb-[30px] h-[328px] corner-br overflow-hidden bg-cream-white">
                 <img
                   src={member.image}
                   alt={member.name}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-
-                {/* Hover: Top-Right Vertical Social Pill */}
                 <div className="absolute top-4 right-4 bg-gold-accent text-cream-white rounded-full py-2.5 px-2 flex flex-col items-center gap-2.5 opacity-0 translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
                   {["f", "t", "in", "ig"].map((icon) => (
                     <a
@@ -468,11 +483,10 @@ export default function Home() {
                     </a>
                   ))}
                 </div>
-
-                {/* Hover: Bottom-Left Name & Role Box */}
-                <div className="absolute bottom-0 left-0 bg-gold-accent text-cream-white px-6 py-5 min-w-[78%] opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                  <h3 className="font-bold text-xl capitalize leading-tight">{member.name}</h3>
-                  <p className="text-sm text-cream-white/90 mt-0.5">{member.role}</p>
+                {/* Hover box: padding 22/20/23 */}
+                <div className="absolute bottom-0 left-0 bg-gold-accent text-cream-white pt-[22px] px-[20px] pb-[23px] min-w-[78%] opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                  <h3 className="text-[22px] leading-[32px] font-medium">{member.name}</h3>
+                  <p className="text-[15px] leading-[25px]">{member.role}</p>
                 </div>
               </div>
             ))}
@@ -480,214 +494,139 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9. WORLDWIDE CLIENT */}
-      <section className="relative bg-cream-white pb-16 overflow-hidden">
-        <img
-          src="/images/client-bg.jpg"
-          alt="Worldwide cleaning supplies"
-          className="hidden md:block absolute top-0 left-0 w-[53%] h-full object-cover pointer-events-none"
+      {/* 9. CLIENT — margin-top -200, left photo, right 870px box padding 72/70/70 */}
+      <section className="relative mt-[-200px] pb-[80px] lg:pb-[120px]">
+        <div
+          className="hidden lg:block absolute top-0 left-0 bottom-0 bg-cover bg-center"
+          style={{ width: "calc((100% + 130px) / 2)", backgroundImage: "url(/images/client-bg.jpg)" }}
         />
-        <div className="relative z-10 md:ml-[34%] lg:ml-[35%] max-w-4xl px-4 md:px-0">
-          {/* Client Grid Card */}
-          <div className="bg-rose-blush text-cream-white p-10 md:p-14 lg:p-16 space-y-8 shadow-sm">
-            <div>
-              <span className="text-sm font-bold uppercase tracking-widest text-cream-white border-b border-cream-white/50 pb-1 inline-block">
-                Our Client
-              </span>
-              <h2 className="text-4xl md:text-5xl font-bold mt-3 leading-snug">
-                Our Company Worldwide Client
+        <div className="container-main relative z-10">
+          <div className="ml-auto max-w-[870px] bg-rose-blush text-cream-white pt-[50px] px-[25px] pb-[50px] sm:pt-[72px] sm:px-[70px] sm:pb-[70px]">
+            <div className="sec-title pb-[37px]">
+              <span className="sec-tagline text-cream-white border-cream-white">Our Client</span>
+              <h2 className="sec-heading text-cream-white">
+                Our Company
+                <br />
+                Worldwide Client
               </h2>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 border-t border-l border-cream-white/30">
-              {/* 1. Cleaning Service (Broom + Crescent) */}
-              <div className="border-r border-b border-cream-white/30 py-9 px-6 flex items-center justify-center gap-4 hover:bg-cream-white/10 transition-colors">
-                <svg className="w-14 h-14 text-cream-white shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <path d="M24 6A18 18 0 1 0 40 32" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                  <path d="M26 10l-3 14m-4 0h8l2 9H17l2-9z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-                  <circle cx="14" cy="14" r="1.5" fill="currentColor" />
-                  <circle cx="34" cy="14" r="1.5" fill="currentColor" />
-                </svg>
-                <div className="text-left leading-tight">
-                  <p className="text-base font-bold">Cleaning</p>
-                  <p className="text-sm text-cream-white/85">Service</p>
-                </div>
-              </div>
-
-              {/* 2. Home Cleaner (House + Swoosh) */}
-              <div className="border-r border-b border-cream-white/30 py-9 px-6 flex items-center justify-center gap-4 hover:bg-cream-white/10 transition-colors">
-                <svg className="w-14 h-14 text-cream-white shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <path d="M12 23l12-10 12 10" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M16 21v12h16V21" stroke="currentColor" strokeWidth="2" />
-                  <path d="M10 34c7 4 21 4 28-4" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                </svg>
-                <div className="text-left leading-tight">
-                  <p className="text-base font-bold">Home</p>
-                  <p className="text-sm font-semibold">Cleaner</p>
-                  <p className="text-xs text-cream-white/75">Your Slogan</p>
-                </div>
-              </div>
-
-              {/* 3. House Cleaning (Bucket + Foam) */}
-              <div className="border-r border-b border-cream-white/30 py-9 px-6 flex items-center justify-center gap-4 hover:bg-cream-white/10 transition-colors">
-                <svg className="w-14 h-14 text-cream-white shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <path d="M14 20h20l-2 16H16l-2-16z" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
-                  <path d="M17 20c0-3 3-5 7-5s7 2 7 5" stroke="currentColor" strokeWidth="2" />
-                  <circle cx="19" cy="14" r="1.5" fill="currentColor" />
-                  <circle cx="29" cy="13" r="1.5" fill="currentColor" />
-                </svg>
-                <div className="text-left leading-tight">
-                  <p className="text-base font-bold">House</p>
-                  <p className="text-sm font-semibold">Cleaning</p>
-                  <p className="text-[11px] uppercase tracking-wider text-cream-white/75">Your Slogan</p>
-                </div>
-              </div>
-
-              {/* 4. Cleaning Service (Spray Bottle) */}
-              <div className="border-r border-b border-cream-white/30 py-9 px-6 flex items-center justify-center gap-4 hover:bg-cream-white/10 transition-colors">
-                <svg className="w-14 h-14 text-cream-white shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <path d="M20 14h8l1 5h-10l1-5zM18 19h12l2 17H16l2-17z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-                  <path d="M24 14v-3h6M14 14l-3-2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                </svg>
-                <div className="text-left leading-tight">
-                  <p className="text-base font-bold italic">Cleaning</p>
-                  <p className="text-sm italic text-cream-white/90">Service</p>
-                  <p className="text-[11px] uppercase tracking-wider text-cream-white/75">Your Slogan</p>
-                </div>
-              </div>
-
-              {/* 5. Super Clean (Swoosh + Sparkles) */}
-              <div className="border-r border-b border-cream-white/30 py-9 px-6 flex flex-col items-center justify-center text-center gap-1.5 hover:bg-cream-white/10 transition-colors">
-                <svg className="w-14 h-9 text-cream-white" viewBox="0 0 48 32" fill="none" aria-hidden="true">
-                  <path d="M8 20c8 8 24 8 32-4" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                  <path d="M16 8l1.5 3.5L21 13l-3.5 1.5L16 18l-1.5-3.5L11 13l3.5-1.5L16 8z" fill="currentColor" />
-                </svg>
-                <p className="text-base font-bold leading-none">Super Clean</p>
-                <p className="text-[11px] uppercase tracking-widest text-cream-white/80">Service</p>
-              </div>
-
-              {/* 6. Cleaning Service (Spray Bottle) */}
-              <div className="border-r border-b border-cream-white/30 py-9 px-6 flex items-center justify-center gap-4 hover:bg-cream-white/10 transition-colors">
-                <svg className="w-14 h-14 text-cream-white shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <path d="M20 14h8l1 5h-10l1-5zM18 19h12l2 17H16l2-17z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-                  <path d="M24 14v-3h6M34 14l3-2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                </svg>
-                <div className="text-left leading-tight">
-                  <p className="text-base font-bold italic">Cleaning</p>
-                  <p className="text-sm italic text-cream-white/90">Service</p>
-                  <p className="text-[11px] uppercase tracking-wider text-cream-white/75">Your Slogan</p>
-                </div>
-              </div>
-            </div>
+            <ul className="grid grid-cols-2 sm:grid-cols-3 border-t-2 border-l-2 border-cream-white/60">
+              {CLIENTS.map((c, i) => (
+                <li key={i} className="border-r-2 border-b-2 border-cream-white/60">
+                  <a href="#contact" className="py-[20px] flex items-center justify-center hover:bg-cream-white/10 transition-colors">
+                    <div className="h-[102px] flex items-center gap-3">
+                      <ClientIcon type={c.icon} />
+                      <div className="leading-tight">
+                        <p className="text-[16px] font-bold">{c.top}</p>
+                        <p className="text-[13px] uppercase tracking-wider text-cream-white/85">{c.bottom}</p>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* 10. PRICING PACKAGES */}
-      <section className="py-20 bg-soft-pink/25">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center max-w-xl mx-auto mb-12 space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-rose-blush">Pricing Plans</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gold-accent">Our Cleaning Packages</h2>
+      {/* 10. PRICING — 3 cols x 370, 170px overlapping image, inner padding 134/65/50 */}
+      <section className="sec-pad bg-cream-white">
+        <div className="container-main">
+          <div className="sec-title text-center">
+            <span className="sec-tagline">Pricing Plans</span>
+            <h2 className="sec-heading">Our Cleaning Packages</h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {PACKAGES.map((pkg, idx) => (
-              <div
-                key={pkg.name}
-                className={`rounded-2xl p-8 border flex flex-col justify-between ${
-                  idx === 1
-                    ? "bg-rose-blush text-cream-white border-gold-accent"
-                    : "bg-cream-white text-gold-accent border-soft-pink"
-                }`}
-              >
-                <div>
-                  <span
-                    className={`inline-block px-4 py-1 rounded-full text-xs font-bold mb-4 ${
-                      idx === 1 ? "bg-gold-accent text-cream-white" : "bg-soft-pink text-gold-accent"
-                    }`}
-                  >
-                    {pkg.name}
-                  </span>
-                  <p className="text-4xl font-bold mb-6">
-                    {pkg.price}
-                    <span className={`text-sm font-normal ${idx === 1 ? "text-cream-white/80" : "text-rose-blush"}`}>
-                      {" "}
-                      {pkg.unit}
-                    </span>
-                  </p>
-                  <ul className="space-y-3 mb-8">
+          <div className="grid md:grid-cols-3 gap-x-[30px]">
+            {PACKAGES.map((pkg) => (
+              <div key={pkg.name} className="group relative pt-[65px] mb-[30px]">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 z-10 w-[170px] h-[170px] rounded-[10px] overflow-hidden">
+                  <img src={pkg.image} alt={pkg.name} className="w-full h-full object-cover" />
+                </div>
+                <div className="bg-white border border-[#e8e7e7] pt-[134px] px-[30px] xl:px-[65px] pb-[50px] text-center transition-shadow group-hover:shadow-[0px_2px_30px_0px_rgba(9,24,84,0.08)]">
+                  <h3 className="text-[18px] leading-[28px] font-semibold text-gold-accent mb-[15px]">{pkg.name}</h3>
+                  <div className="inline-block bg-rose-blush group-hover:bg-gold-accent transition-colors pt-[12px] px-[50px] pb-[11px] rounded-[5px]">
+                    <p className="text-[26px] leading-[36px] font-bold text-cream-white">
+                      {pkg.price}
+                      <span className="text-[14px] leading-[24px] font-medium">{pkg.unit}</span>
+                    </p>
+                  </div>
+                  <ul className="mt-[25px] text-left">
                     {pkg.features.map((feat) => (
-                      <li key={feat} className="flex items-center gap-2.5 text-sm">
-                        <CheckIcon className="w-4 h-4 shrink-0" />
-                        <span>{feat}</span>
+                      <li key={feat} className="mb-[20px] flex items-center gap-[15px] text-[15px] leading-[25px] text-rose-blush">
+                        <span className="w-[35px] h-[35px] rounded-full border border-[#e8e7e7] flex items-center justify-center text-gold-accent shrink-0">
+                          <CheckIcon className="w-[14px] h-[14px]" />
+                        </span>
+                        {feat}
                       </li>
                     ))}
                   </ul>
+                  <a
+                    href="#estimate"
+                    className="inline-block mt-[20px] pt-[18px] px-[40px] pb-[17px] text-[16px] leading-[26px] font-medium rounded-[5px] bg-soft-pink/30 text-gold-accent hover:bg-gold-accent hover:text-cream-white transition-colors"
+                  >
+                    Book Now +
+                  </a>
                 </div>
-                <a
-                  href="#estimate"
-                  className={`w-full text-center py-3 rounded-full font-semibold text-sm transition-colors ${
-                    idx === 1
-                      ? "bg-cream-white text-gold-accent hover:bg-soft-pink"
-                      : "bg-rose-blush text-cream-white hover:bg-gold-accent"
-                  }`}
-                >
-                  Choose Plan
-                </a>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 11. CONTACT BANNER + TESTIMONIAL & ESTIMATE FORM */}
-      <section id="contact" className="bg-cream-white">
-        {/* Top Banner (slogan-one) */}
-        <div className="relative bg-soft-pink/20 min-h-[340px] py-20 flex items-center overflow-hidden">
-          <img
-            src="/images/services-bg.jpg"
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none"
-          />
-          <div className="relative z-10 w-full max-w-7xl mx-auto px-4 md:px-6">
-            <div className="space-y-2">
-              <h4 className="text-sm font-semibold text-rose-blush">
-                Need Any Help
-              </h4>
-              <h2 className="text-3xl sm:text-4xl md:text-[42px] font-bold text-gold-accent leading-tight">
-                Don&apos;t Hesitate Contact Us For
-                <br />
-                Better Help &amp; Services
-              </h2>
-            </div>
-          </div>
+      {/* 11. SLOGAN — padding 143 / 381 (testimonial overlaps -235) */}
+      <section id="contact" className="relative pt-[100px] pb-[320px] lg:pt-[143px] lg:pb-[381px] overflow-hidden bg-[#FDF1F5]">
+        <img
+          src="/images/services-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute top-0 right-0 h-full w-full lg:w-[70%] object-cover pointer-events-none"
+        />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(90deg, #FDF1F5 0%, #FDF1F5 9%, #FDF1F5 37%, rgba(253,241,245,0) 74%)",
+          }}
+        />
+        <div className="relative z-10 w-full max-w-[1530px] mx-auto px-[15px]">
+          <h4 className="text-[22px] leading-[32px] font-semibold text-rose-blush mb-[12px]">Need Any Help</h4>
+          <h2 className="text-[34px] leading-[46px] lg:text-[60px] lg:leading-[80px] font-semibold text-gold-accent">
+            Don&apos;t Hesitate Contact Us For
+            <br className="hidden md:block" /> Better Help &amp; Services
+          </h2>
         </div>
+      </section>
 
-        {/* Overlapping Rose-Blush Testimonial & White Estimate Form */}
-        <div id="estimate" className="bg-cream-white md:pr-24 lg:pr-40 pb-20">
-          <div className="bg-rose-blush text-cream-white py-14 px-6 md:px-14 lg:px-20 grid md:grid-cols-12 gap-10 items-center">
-            {/* Left Auto-Sliding Testimonial */}
+      {/* 12. TESTIMONIAL + ESTIMATE FORM — margin-top -235, band ends 500px from right */}
+      <section id="estimate" className="relative z-10 mt-[-235px]">
+        <div className="absolute top-0 bottom-0 left-0 right-0 lg:right-[500px] bg-rose-blush" />
+        <div className="container-main relative grid lg:grid-cols-2 gap-x-[30px]">
+          {/* Left: 520px, padding 120/120 */}
+          <div className="py-[80px] lg:py-[120px] lg:max-w-[520px]">
             <TestimonialSlider />
+          </div>
 
-            {/* Right Estimate Form Card */}
-            <div className="md:col-span-6 flex justify-center md:justify-end">
-              <form className="w-full max-w-md bg-cream-white rounded-md p-7 md:p-8 space-y-4 shadow-sm">
-                <h3 className="text-2xl font-bold text-gold-accent mb-2">Get A Estimate</h3>
-                <input
-                  type="text"
-                  placeholder="Your Name"
-                  className="w-full px-4 py-3 rounded-sm bg-soft-pink/25 border border-soft-pink text-gold-accent placeholder:text-rose-blush text-sm focus:outline-none focus:border-gold-accent"
-                />
-                <input
-                  type="tel"
-                  placeholder="Phone Number"
-                  className="w-full px-4 py-3 rounded-sm bg-soft-pink/25 border border-soft-pink text-gold-accent placeholder:text-rose-blush text-sm focus:outline-none focus:border-gold-accent"
-                />
+          {/* Right: form 470 wide, absolute bottom 0, padding 43/40/55 */}
+          <div className="relative pb-[60px] lg:pb-0">
+            <form className="lg:absolute lg:bottom-0 lg:left-0 w-full lg:w-[470px] bg-white card-shadow pt-[43px] px-[25px] sm:px-[40px] pb-[55px]">
+              <h3 className="text-[36px] leading-[46px] sm:text-[50px] sm:leading-[60px] font-semibold text-gold-accent">Get A Estimate</h3>
+              <div className="mt-[37px]">
+                {[
+                  { type: "text", ph: "Your Name" },
+                  { type: "tel", ph: "Phone Number" },
+                ].map((f) => (
+                  <input
+                    key={f.ph}
+                    type={f.type}
+                    placeholder={f.ph}
+                    className="w-full h-[70px] mb-[20px] px-[20px] rounded-[5px] bg-[#FDF1F5] text-gold-accent placeholder:text-rose-blush text-[15px] focus:outline-none focus:ring-1 focus:ring-gold-accent"
+                  />
+                ))}
                 <select
                   defaultValue=""
-                  className="w-full px-4 py-3 rounded-sm bg-soft-pink/25 border border-soft-pink text-gold-accent text-sm focus:outline-none focus:border-gold-accent"
+                  className="w-full h-[70px] mb-[20px] px-[20px] rounded-[5px] bg-[#FDF1F5] text-rose-blush text-[15px] focus:outline-none focus:ring-1 focus:ring-gold-accent"
                 >
                   <option value="" disabled>
                     Choose Services
@@ -697,68 +636,55 @@ export default function Home() {
                   <option value="tenancy">End of Tenancy Cleaning</option>
                 </select>
                 <textarea
-                  rows={3}
                   placeholder="Write Message"
-                  className="w-full px-4 py-3 rounded-sm bg-soft-pink/25 border border-soft-pink text-gold-accent placeholder:text-rose-blush text-sm focus:outline-none focus:border-gold-accent"
+                  className="w-full h-[140px] mb-[20px] pt-[19px] px-[20px] rounded-[5px] bg-[#FDF1F5] text-gold-accent placeholder:text-rose-blush text-[15px] resize-none focus:outline-none focus:ring-1 focus:ring-gold-accent"
                 />
                 <button
                   type="button"
-                  className="w-full bg-rose-blush text-cream-white py-3.5 rounded-sm font-semibold text-sm hover:bg-gold-accent transition-colors cursor-pointer"
+                  className="w-full h-[65px] bg-rose-blush text-cream-white text-[18px] font-semibold capitalize hover:bg-gold-accent transition-colors cursor-pointer"
                 >
                   Make An Appointment
                 </button>
-              </form>
-            </div>
+              </div>
+            </form>
           </div>
         </div>
       </section>
 
-      {/* 12. OUR LATEST NEWS & BLOG */}
-      <section id="blog" className="py-24 bg-soft-pink/25">
-        <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="text-center max-w-xl mx-auto mb-14 space-y-2">
-            <span className="text-sm font-bold uppercase tracking-widest text-rose-blush border-b-2 border-gold-accent pb-1 inline-block">
-              Our Blog
-            </span>
-            <h2 className="text-4xl md:text-5xl font-bold text-gold-accent pt-1">Our Latest News &amp; Blog</h2>
+      {/* 13. BLOG — 3 cols x 370, image 250, content padding 60/20/29/35 */}
+      <section id="blog" className="sec-pad bg-cream-white">
+        <div className="container-main">
+          <div className="sec-title text-center">
+            <span className="sec-tagline">Our Blog</span>
+            <h2 className="sec-heading">Our Latest News &amp; Blog</h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-7">
+          <div className="grid md:grid-cols-3 gap-x-[30px]">
             {BLOGS.map((post) => (
-              <article
-                key={post.title}
-                className="bg-cream-white rounded-xl overflow-hidden border border-rose-blush/30 flex flex-col shadow-sm"
-              >
-                <div className="h-56 bg-soft-pink relative">
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute -bottom-5 left-6 bg-rose-blush text-cream-white w-14 h-14 rounded-md flex flex-col items-center justify-center leading-tight shadow-sm">
-                    <span className="text-base font-bold">{post.day}</span>
-                    <span className="text-xs">{post.month}</span>
+              <article key={post.title} className="mb-[30px]">
+                <div className="relative h-[250px] rounded-t-[10px] bg-soft-pink">
+                  <img src={post.image} alt={post.title} className="w-full h-full object-cover rounded-t-[10px]" />
+                  {/* Date: 70 x 70, left 35, bottom -35 */}
+                  <div className="absolute left-[35px] bottom-[-35px] w-[70px] h-[70px] rounded-[6px] bg-rose-blush text-cream-white flex flex-col items-center justify-center text-[15px] leading-[20px] font-medium">
+                    <span>{post.day}</span>
+                    <span>{post.month}</span>
                   </div>
                 </div>
-
-                <div className="pt-9 pb-6 px-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-5 text-xs text-rose-blush font-medium">
-                      <span>Admin</span>
-                      <span>02 Comment</span>
-                    </div>
-                    <h3 className="font-bold text-xl text-rose-blush leading-snug">{post.title}</h3>
-                    <p className="text-sm text-rose-blush/85 leading-relaxed">{post.excerpt}</p>
+                <div className="bg-white rounded-b-[10px] pt-[60px] pr-[20px] pb-[29px] pl-[35px] shadow-[0px_10px_60px_0px_rgba(0,0,0,0.07)]">
+                  <div className="flex items-center gap-[20px] mb-[22px] text-[15px] leading-[20px] font-semibold text-rose-blush">
+                    <span>Admin</span>
+                    <span>02 Comment</span>
                   </div>
-
-                  <div className="border-t border-soft-pink pt-4 flex items-center justify-between">
-                    <a href="#blog" className="text-sm font-semibold text-rose-blush hover:text-gold-accent transition-colors">
+                  <h3 className="text-[24px] leading-[34px] font-semibold text-gold-accent mb-[21px]">{post.title}</h3>
+                  <p className="body-text text-rose-blush mb-[34px]">{post.excerpt}</p>
+                  <div className="border-t border-[#e4e4ea] pt-[20px] flex items-center justify-between">
+                    <a href="#blog" className="text-[14px] leading-[24px] font-semibold text-gold-accent hover:text-rose-blush transition-colors">
                       Read more
                     </a>
                     <a
                       href="#blog"
                       aria-label={`Read ${post.title}`}
-                      className="w-9 h-9 rounded-full bg-rose-blush text-cream-white flex items-center justify-center text-sm font-bold hover:bg-gold-accent transition-colors"
+                      className="w-[35px] h-[35px] rounded-full bg-rose-blush text-cream-white flex items-center justify-center text-[14px] hover:bg-gold-accent transition-colors"
                     >
                       &rarr;
                     </a>
@@ -770,54 +696,100 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 13. HELP BANNER & FOOTER */}
+      {/* 14. FOOTER */}
       <footer className="bg-rose-blush text-cream-white">
-        {/* Top Help Bar */}
-        <div className="bg-cream-white/10 border-b border-cream-white/15 py-14">
-          <div className="max-w-5xl mx-auto px-4 md:px-6 text-center space-y-6">
-            <h3 className="text-3xl md:text-4xl font-bold">We are here to help you.</h3>
-            <div className="grid sm:grid-cols-4 gap-3">
-              <input
-                type="text"
-                placeholder="Name:"
-                className="px-4 py-3.5 rounded-sm bg-cream-white text-gold-accent placeholder:text-rose-blush text-sm focus:outline-none"
-              />
-              <input
-                type="email"
-                placeholder="Email:"
-                className="px-4 py-3.5 rounded-sm bg-cream-white text-gold-accent placeholder:text-rose-blush text-sm focus:outline-none"
-              />
-              <input
-                type="tel"
-                placeholder="Phone:"
-                className="px-4 py-3.5 rounded-sm bg-cream-white text-gold-accent placeholder:text-rose-blush text-sm focus:outline-none"
-              />
-              <button
-                type="button"
-                className="bg-cream-white text-gold-accent px-6 py-3.5 rounded-sm font-semibold text-sm hover:bg-soft-pink transition-colors cursor-pointer"
-              >
-                Send Message +
-              </button>
+        {/* Top contact band: inner padding 68/100/80 */}
+        <div className="relative overflow-hidden border-b border-cream-white/15">
+          <img
+            src="/images/services-bg.jpg"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none"
+          />
+          <img
+            src="/images/footer-plane.png"
+            alt=""
+            aria-hidden="true"
+            className="hidden lg:block absolute left-0 bottom-3 w-[440px] opacity-35 pointer-events-none"
+          />
+          <img
+            src="/images/footer-plane.png"
+            alt=""
+            aria-hidden="true"
+            className="hidden lg:block absolute right-[12%] -top-10 w-[320px] rotate-[135deg] opacity-35 pointer-events-none"
+          />
+          <img src="/images/sparkle-star.png" alt="" aria-hidden="true" className="hidden lg:block absolute left-12 top-12 w-[38px] h-[38px] opacity-75 pointer-events-none" />
+          <img src="/images/sparkle-star.png" alt="" aria-hidden="true" className="hidden lg:block absolute right-20 top-10 w-[24px] h-[24px] opacity-60 pointer-events-none" />
+          <div className="container-main relative">
+            <div className="pt-[68px] pb-[80px] lg:px-[100px] text-center">
+              <h2 className="text-[34px] leading-[44px] md:text-[50px] md:leading-[60px] font-medium tracking-[-0.02em] mb-[40px] md:mb-[58px]">
+                We are here to help you.
+              </h2>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-[20px]">
+                {["Name:", "Email:", "Phone:"].map((ph) => (
+                  <input
+                    key={ph}
+                    type="text"
+                    placeholder={ph}
+                    className="h-[60px] px-[20px] rounded-[5px] bg-white text-gold-accent placeholder:text-rose-blush text-[15px] focus:outline-none"
+                  />
+                ))}
+                <button
+                  type="button"
+                  className="h-[60px] px-[40px] rounded-[5px] bg-white text-rose-blush text-[16px] font-medium hover:bg-gold-accent hover:text-cream-white transition-colors cursor-pointer"
+                >
+                  Send Message +
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Footer Columns */}
-        <div className="max-w-7xl mx-auto px-4 md:px-6 py-16">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
-            {/* About */}
-            <div className="space-y-4">
-              <h4 className="font-bold text-lg">About</h4>
-              <p className="text-cream-white/85 leading-relaxed">
-                Bringing gentle, reliable, and sparkling clean spaces to homes and businesses every day.
+        {/* Widgets: padding 120 / 114 */}
+        <div className="relative overflow-hidden pt-[80px] pb-[70px] lg:pt-[120px] lg:pb-[114px]">
+          <img
+            src="/images/footer-dots.png"
+            alt=""
+            aria-hidden="true"
+            className="hidden lg:block absolute left-0 top-0 bottom-0 -scale-x-100 h-full w-auto opacity-20 pointer-events-none"
+          />
+          <img
+            src="/images/footer-dots.png"
+            alt=""
+            aria-hidden="true"
+            className="hidden lg:block absolute right-0 top-0 bottom-0 h-full w-auto opacity-20 pointer-events-none"
+          />
+          <img
+            src="/images/sparkle-star.png"
+            alt=""
+            aria-hidden="true"
+            className="hidden lg:block absolute left-2 bottom-10 w-[56px] h-[56px] opacity-30 pointer-events-none"
+          />
+          <img
+            src="/images/sparkle-star.png"
+            alt=""
+            aria-hidden="true"
+            className="hidden lg:block absolute right-[31%] bottom-6 w-[44px] h-[44px] rotate-12 opacity-30 pointer-events-none"
+          />
+          <img
+            src="/images/sparkle-star.png"
+            alt=""
+            aria-hidden="true"
+            className="hidden lg:block absolute right-16 top-14 w-[52px] h-[52px] rotate-12 opacity-30 pointer-events-none"
+          />
+          <div className="container-main relative z-10 grid sm:grid-cols-2 lg:grid-cols-[270px_170px_370px_270px] gap-[30px] lg:justify-between">
+            <div>
+              <h4 className="text-[24px] leading-[34px] font-bold mb-[22px]">About</h4>
+              <p className="body-text text-cream-white/80">
+                Bringing gentle, reliable and sparkling clean spaces to homes and businesses every day.
               </p>
-              <div className="flex items-center gap-2.5 pt-1">
+              <div className="flex items-center gap-[6px] mt-[20px]">
                 {["t", "f", "p", "ig"].map((icon) => (
                   <a
                     key={icon}
                     href="#contact"
                     aria-label={icon}
-                    className="w-9 h-9 rounded-full bg-cream-white/15 hover:bg-gold-accent text-cream-white text-xs font-bold flex items-center justify-center transition-colors"
+                    className="w-[40px] h-[40px] rounded-full bg-cream-white/10 hover:bg-gold-accent text-cream-white text-[13px] font-bold flex items-center justify-center transition-colors"
                   >
                     {icon}
                   </a>
@@ -825,66 +797,77 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Links */}
             <div>
-              <h4 className="font-bold text-lg mb-4">Links</h4>
-              <ul className="space-y-2.5 text-cream-white/85">
-                <li><a href="#about" className="hover:text-soft-pink transition-colors">About</a></li>
-                <li><a href="#services" className="hover:text-soft-pink transition-colors">Meet Our Team</a></li>
-                <li><a href="#services" className="hover:text-soft-pink transition-colors">What We Do</a></li>
-                <li><a href="#projects" className="hover:text-soft-pink transition-colors">Our Pricing</a></li>
-                <li><a href="#contact" className="hover:text-soft-pink transition-colors">Contact</a></li>
+              <h4 className="text-[24px] leading-[34px] font-bold mb-[22px]">Links</h4>
+              <ul>
+                {[
+                  ["#about", "About"],
+                  ["#services", "Meet Our Team"],
+                  ["#services", "What We Do"],
+                  ["#projects", "Our Pricing"],
+                  ["#contact", "Contact"],
+                ].map(([href, label]) => (
+                  <li key={label} className="mb-[11px]">
+                    <a href={href} className="text-[15px] leading-[25px] font-medium text-cream-white/80 hover:text-gold-accent transition-colors">
+                      {label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 
-            {/* Lates Blog */}
             <div>
-              <h4 className="font-bold text-lg mb-4">Lates Blog</h4>
-              <div className="space-y-4">
+              <h4 className="text-[24px] leading-[34px] font-bold mb-[22px]">Latest Blog</h4>
+              <div className="space-y-[20px]">
                 {[
-                  { date: "28 Jan, 2024", title: "Professional Sparkle Home Cleaning" },
-                  { date: "26 Jan, 2024", title: "Eco-Safe Deep Kitchen Care" },
+                  { date: "28 Jan, 2024", title: "Professional Sparkle Home Cleaning", image: "/images/blog-1.jpg" },
+                  { date: "26 Jan, 2024", title: "Eco-Safe Deep Kitchen Care", image: "/images/blog-2.jpg" },
                 ].map((item) => (
-                  <a key={item.date} href="#blog" className="flex items-center gap-3 group">
-                    <div className="w-16 h-14 rounded-sm bg-soft-pink/40 border border-cream-white/25 flex items-center justify-center shrink-0">
-                      <SparkleIcon className="w-6 h-6 text-gold-accent" />
-                    </div>
+                  <a key={item.date} href="#blog" className="flex items-center gap-[20px] group">
+                    <img src={item.image} alt="" className="w-[80px] h-[80px] rounded-[5px] object-cover shrink-0" />
                     <div>
-                      <p className="text-xs text-gold-accent font-semibold">{item.date}</p>
-                      <p className="text-sm font-medium text-cream-white group-hover:text-soft-pink transition-colors leading-snug">
-                        {item.title}
-                      </p>
+                      <p className="text-[14px] leading-[24px] text-gold-accent">{item.date}</p>
+                      <p className="text-[16px] leading-[30px] font-semibold group-hover:text-gold-accent transition-colors">{item.title}</p>
                     </div>
                   </a>
                 ))}
               </div>
             </div>
 
-            {/* Newsletter */}
             <div>
-              <h4 className="font-bold text-lg mb-4">Newsletter</h4>
-              <p className="text-cream-white/85 mb-4 leading-relaxed">
-                Subscribe our newsletter to get our latest update &amp; news
-              </p>
-              <div className="flex items-center bg-cream-white/15 border border-cream-white/25 rounded-sm p-1.5">
+              <h4 className="text-[24px] leading-[34px] font-bold mb-[22px]">Newsletter</h4>
+              <p className="body-text text-cream-white/80 mb-[20px]">Subscribe to get our latest updates &amp; news.</p>
+              <div className="relative w-full max-w-[270px]">
                 <input
                   type="email"
                   placeholder="Email address"
-                  className="w-full px-3 py-2 bg-transparent text-cream-white placeholder:text-cream-white/75 text-xs focus:outline-none"
+                  className="w-full h-[60px] pl-[30px] pr-[70px] rounded-[10px] bg-cream-white/10 text-cream-white placeholder:text-cream-white/75 text-[14px] focus:outline-none"
                 />
                 <button
                   type="button"
                   aria-label="Subscribe"
-                  className="bg-cream-white text-gold-accent w-10 h-9 rounded-sm text-sm font-bold hover:bg-soft-pink transition-colors shrink-0 flex items-center justify-center cursor-pointer"
+                  className="absolute top-[10px] right-[10px] w-[50px] h-[40px] rounded-[5px] bg-white text-rose-blush hover:bg-gold-accent hover:text-cream-white transition-colors flex items-center justify-center cursor-pointer"
                 >
                   &#9993;
                 </button>
               </div>
             </div>
           </div>
+        </div>
 
-          <div className="border-t border-cream-white/20 mt-12 pt-6 text-center text-xs text-cream-white/80">
-            &copy; 2026 Pretty Little Sparkles. All rights reserved.
+        {/* Copyright bar: padding 25 / 24 */}
+        <div className="border-t border-cream-white/15 pt-[25px] pb-[24px]">
+          <div className="container-main flex flex-col md:flex-row items-center justify-between gap-3 text-[16px] leading-[30px]">
+            <p>&copy; 2026 Pretty Little Sparkles. All rights reserved.</p>
+            <ul className="flex items-center">
+              {["Terms & Condition", "Privacy", "Support"].map((item, i) => (
+                <li key={item} className={i > 0 ? "border-l border-cream-white/40 pl-[15px] ml-[15px]" : ""}>
+                  <a href="#contact" className="hover:text-gold-accent transition-colors">
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </footer>

@@ -61,10 +61,40 @@ function StatIcon({ index, className = "w-11 h-11" }: { index: number; className
   );
 }
 
+function OdometerNumber({ target, active }: { target: number; active: boolean }) {
+  const formatted = target.toLocaleString("en-US");
+  return (
+    <span className="inline-flex items-center justify-center text-[38px] leading-[48px] font-medium tabular-nums" aria-label={formatted}>
+      {formatted.split("").map((char, i) => {
+        if (char === ",") {
+          return <span key={i}>,</span>;
+        }
+        const digit = Number(char);
+        return (
+          <span key={i} className="inline-block h-[48px] overflow-hidden">
+            <span
+              className="flex flex-col transition-transform duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{
+                transform: active ? `translateY(-${digit * 10}%)` : "translateY(0%)",
+                transitionDelay: `${i * 90}ms`,
+              }}
+            >
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
+                <span key={n} className="h-[48px] leading-[48px] block">
+                  {n}
+                </span>
+              ))}
+            </span>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 export default function StatsCounter() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [hasStarted, setHasStarted] = useState(false);
-  const [counts, setCounts] = useState<number[]>(STATS.map(() => 0));
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -84,38 +114,27 @@ export default function StatsCounter() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!hasStarted) return;
-
-    const duration = 1600;
-    const startTime = performance.now();
-    let frameId = 0;
-
-    const tick = (now: number) => {
-      const progress = Math.min((now - startTime) / duration, 1);
-      // Ease-out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCounts(STATS.map((s) => Math.round(s.target * eased)));
-      if (progress < 1) {
-        frameId = requestAnimationFrame(tick);
-      }
-    };
-
-    frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
-  }, [hasStarted]);
-
   return (
-    <section ref={sectionRef} className="bg-rose-blush py-24 md:py-28">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+    <section ref={sectionRef} className="relative sec-pad bg-rose-blush overflow-hidden">
+      {/* Subtle pattern (3% opacity) */}
+      <img
+        src="/images/services-bg.jpg"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover opacity-[0.06] pointer-events-none"
+      />
+      <img src="/images/sparkle-star.png" alt="" aria-hidden="true" className="hidden md:block absolute top-10 left-12 w-[32px] h-[32px] opacity-60 pointer-events-none" />
+      <img src="/images/sparkle-star.png" alt="" aria-hidden="true" className="hidden md:block absolute bottom-10 right-14 w-[46px] h-[46px] opacity-50 pointer-events-none" />
+      {/* 5 cols, 30px gap, card 204 x 245 */}
+      <div className="container-main relative grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-[30px]">
         {STATS.map((stat, idx) => (
           <div
             key={stat.label}
-            className="group bg-cream-white/15 border border-cream-white/25 rounded-tl-md rounded-tr-md rounded-bl-md rounded-br-[40px] py-12 px-6 min-h-[220px] text-center text-cream-white flex flex-col items-center justify-center transition-all duration-500 ease-out hover:bg-gold-accent hover:border-gold-accent hover:-translate-y-1.5"
+            className="group mb-[30px] pt-[45px] px-[15px] pb-[32px] bg-cream-white/20 corner-br text-center text-cream-white transition-colors duration-500 hover:bg-gold-accent"
           >
-            <StatIcon index={idx} className="w-11 h-11 text-cream-white group-hover:text-soft-pink transition-colors duration-500 mb-4" />
-            <p className="text-base font-medium text-cream-white/95 mb-2">{stat.label}</p>
-            <p className="text-4xl md:text-5xl font-bold tracking-tight">{counts[idx]}</p>
+            <StatIcon index={idx} className="w-[50px] h-[50px] mx-auto mb-[23px] text-cream-white" />
+            <p className="text-[18px] leading-[28px] mb-[15px]">{stat.label}</p>
+            <OdometerNumber target={stat.target} active={hasStarted} />
           </div>
         ))}
       </div>

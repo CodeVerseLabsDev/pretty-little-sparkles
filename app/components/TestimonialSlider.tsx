@@ -5,21 +5,21 @@ import React, { useEffect, useState } from "react";
 const TESTIMONIALS = [
   {
     quote:
-      "Pretty Little Sparkles transformed our home! Every corner was spotless, the team was warm and punctual, and the whole house smelled wonderfully fresh.",
+      "Pretty Little Sparkles transformed our home. Every corner was spotless and fresh!",
     initials: "SV",
     name: "Smith Vectoria",
     role: "Director",
   },
   {
     quote:
-      "Their attention to detail is unmatched. From our kitchen surfaces to the bathroom tiles, everything sparkles after every single visit.",
+      "Their attention to detail is unmatched. Everything sparkles after every visit!",
     initials: "AM",
     name: "Amelia Morgan",
     role: "Homeowner",
   },
   {
     quote:
-      "Reliable, eco-friendly, and always on time. Booking our weekly office clean has never been easier or more stress-free.",
+      "Reliable, eco-friendly and always on time. Booking has never been this easy!",
     initials: "JR",
     name: "James Reynolds",
     role: "Studio Manager",
@@ -39,43 +39,44 @@ export default function TestimonialSlider() {
   const item = TESTIMONIALS[active];
 
   return (
-    <div className="md:col-span-6 flex items-center justify-between gap-6">
-      <div className="space-y-6 flex-1">
-        <span className="text-6xl font-serif text-gold-accent leading-none block">&ldquo;</span>
+    <div className="text-cream-white">
+      {/* Quote icon 45px, mb 17 */}
+      <span className="block text-[90px] leading-[45px] h-[45px] font-serif text-cream-white mb-[17px]">&ldquo;</span>
 
-        <div key={active} className="animate-hero-text space-y-6">
-          <p className="text-xl sm:text-2xl md:text-[26px] font-medium leading-relaxed text-cream-white min-h-[140px]">
-            {item.quote}
-          </p>
+      <div key={active} className="animate-hero-text">
+        {/* Quote: 38px / 60px / 500 */}
+        <p className="text-[26px] leading-[42px] lg:text-[38px] lg:leading-[60px] font-medium lg:min-h-[300px]">
+          {item.quote}
+        </p>
 
-          <div className="flex items-center gap-4 pt-2">
-            <div className="relative">
-              <div className="w-16 h-16 rounded-lg bg-cream-white text-gold-accent font-bold flex items-center justify-center text-lg">
-                {item.initials}
-              </div>
-              <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-gold-accent text-cream-white text-sm font-bold flex items-center justify-center">
-                &ldquo;
-              </span>
+        {/* Client info: mt 70 */}
+        <div className="mt-[50px] lg:mt-[70px] flex items-center gap-[25px]">
+          <div className="relative">
+            <div className="w-[100px] h-[100px] rounded-tl-[30px] border-[5px] border-cream-white bg-soft-pink text-gold-accent font-bold flex items-center justify-center text-[24px]">
+              {item.initials}
             </div>
-            <div>
-              <p className="text-sm text-gold-accent tracking-widest">★★★★★</p>
-              <p className="font-bold text-lg">{item.name}</p>
-              <p className="text-xs uppercase tracking-wider text-cream-white/80">{item.role}</p>
-            </div>
+            <span className="absolute -bottom-[10px] -right-[30px] w-[60px] h-[60px] rounded-full bg-gold-accent text-cream-white text-[40px] leading-none font-serif flex items-center justify-center pt-3">
+              &ldquo;
+            </span>
+          </div>
+          <div className="pl-[25px]">
+            <p className="text-[15px] text-gold-accent tracking-widest">★★★★★</p>
+            <p className="text-[24px] leading-[34px] font-semibold">{item.name}</p>
+            <p className="text-[14px] leading-[24px] font-semibold uppercase tracking-[0.1em]">{item.role}</p>
           </div>
         </div>
       </div>
 
-      {/* Vertical Indicator Dots */}
-      <div className="flex flex-col items-center gap-2.5 shrink-0">
+      {/* Dots (hidden on desktop like reference) */}
+      <div className="flex lg:hidden items-center gap-2.5 mt-8">
         {TESTIMONIALS.map((t, idx) => (
           <button
             key={t.name}
             type="button"
             onClick={() => setActive(idx)}
             aria-label={`Show testimonial from ${t.name}`}
-            className={`w-2.5 rounded-full transition-all cursor-pointer ${
-              idx === active ? "h-6 bg-gold-accent" : "h-2.5 bg-cream-white/50"
+            className={`h-2.5 rounded-full transition-all cursor-pointer ${
+              idx === active ? "w-6 bg-gold-accent" : "w-2.5 bg-cream-white/50"
             }`}
           />
         ))}
